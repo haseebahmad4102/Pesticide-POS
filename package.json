@@ -1,0 +1,68 @@
+{
+  "name": "pesticide-pos",
+  "productName": "Pesticide POS",
+  "version": "1.1.0",
+  "description": "Bilingual (English / Urdu) point of sale for pesticide and agrochemical shops",
+  "author": "Pesticide POS",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build:backend": "node scripts/build-backend.mjs",
+    "test:backend": "node scripts/build-backend.mjs --test",
+    "typecheck": "tsc --noEmit",
+    "build:ui": "tsc --noEmit && vite build",
+    "build": "npm run build:backend && npm run build:ui",
+    "start": "electron .",
+    "dev": "node scripts/dev.mjs",
+    "build:mobile": "tsc --noEmit && vite build --config mobile/vite.config.ts",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "pk.pesticidepos.desktop",
+    "productName": "Pesticide POS",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/build/pos-backend.exe",
+        "to": "backend/pos-backend.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "jsbarcode": "^3.12.3",
+    "postcss": "^8.5.34",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}

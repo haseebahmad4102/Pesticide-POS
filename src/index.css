@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  /* Bundled copy first so every PC renders the same; installed copy as fallback. */
+  src: url('/fonts/JameelNooriNastaleeq.ttf') format('truetype'), local('Jameel Noori Nastaleeq');
+  font-display: swap;
+  /* Apply only to Arabic-script characters so Latin text and numbers stay crisp. */
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
+:root {
+  font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+}
+
+/* Nastaleeq is small for its point size and tall: scale up and give it room. */
+html[lang='ur'] {
+  font-size: 17px;
+}
+html[lang='ur'] body {
+  line-height: 1.9;
+}
+.urdu {
+  font-family: 'Jameel Noori Nastaleeq', serif;
+  line-height: 1.9;
+  font-size: 1.12em;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  overflow: hidden;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500;
+  }
+}
+
+/* Larger targets for touch screens. */
+html.touch .btn,
+html.touch .input {
+  min-height: 3rem;
+}
+html.touch td {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+/* Numbers, codes and phone numbers always read left to right. */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+td .ltr {
+  white-space: nowrap;
+}
+
+input[type='number']::-webkit-inner-spin-button {
+  display: none;
+}

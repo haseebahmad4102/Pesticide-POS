@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Urdu characters only: Jameel Noori Nastaleeq if installed, else the phone's own Urdu font. */
+@font-face {
+  font-family: 'Shop Urdu';
+  src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+:root {
+  font-family: 'Shop Urdu', system-ui, 'Segoe UI', sans-serif;
+  font-size: 16px;
+}
+html[lang='ur'] body {
+  line-height: 2;
+}
+body {
+  @apply bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+}
+
+@layer components {
+  .input {
+    @apply w-full min-h-12 rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-700 dark:bg-slate-900;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-lg bg-emerald-700 px-4 py-2 font-medium text-white disabled:opacity-50;
+  }
+  .btn-plain {
+    @apply inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 px-3 py-1 dark:border-slate-700;
+  }
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
